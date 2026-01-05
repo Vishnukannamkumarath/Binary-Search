@@ -1,29 +1,34 @@
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
 
-int main(){
-    int array[25];
-    int i,j,size;
-    printf("Enter size of the array need to sort\n");
-    scanf("%d",&size);
-    printf("Enter individual elements into the array\n");
-    for(i=0;i<size;i++){
-        scanf("%d",&array[i]);
+int binarySearch(int arr[], int n, int key) {
+    int left = 0;
+    int right = n - 1;
+
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+
+        if (arr[mid] == key)
+            return mid;
+        else if (arr[mid] < key)
+            left = mid + 1;
+        else
+            right = mid - 1;
     }
-    printf("sorting is going to perform\n");
-    for(i=0;i<size;i++){
-        for(j=0;j<size-i-1;j++){
-            if(array[j+1]<array[j]){
-                int temp=array[j];
-                array[j]=array[j+1];
-                array[j+1]=temp;
-            }
-        }
-    }
-    printf("Result after sorting...\n");
-    for(i=0;i<size;i++){
-        printf("%d\t",array[i]);
-    }
+
+    return -1; // not found
+}
+
+int main() {
+    int arr[] = {1, 2, 3, 4, 5};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int key = 4;
+
+    int result = binarySearch(arr, n, key);
+
+    if (result != -1)
+        printf("Element found at index %d\n", result);
+    else
+        printf("Element not found\n");
+
     return 0;
-
 }
